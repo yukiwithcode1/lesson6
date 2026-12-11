@@ -33,8 +33,9 @@
 
       /* ↓ カードを画面の真ん中に置くための設定（Flexbox） */
       display: flex;
-      justify-content: center;   /* 横方向の中央 */
-      align-items: center;       /* 縦方向の中央 */
+      flex-direction: column;    /* 中身を縦に並べる（カードの下にフッター） */
+      justify-content: center;   /* 縦方向の中央 */
+      align-items: center;       /* 横方向の中央 */
       padding: 24px;
       box-sizing: border-box;    /* padding を含めて高さを計算する */
     }
@@ -189,6 +190,14 @@
       border-radius: 999px;      /* 丸みの強いボタン */
       font-weight: 700;
     }
+
+    footer {
+      /* footer = ページの一番下に置く著作権表示 */
+      color: #fff;               /* 背景が青いので白文字に */
+      font-size: 14px;
+      margin-top: 24px;          /* カードとの間隔 */
+      opacity: 0.85;             /* 少しだけ控えめに */
+    }
   </style>
 </head>
 
@@ -239,6 +248,9 @@
     <a href="https://www.google.com">Googleを開く</a>
     <!-- ↑ リンク。href に移動先のURLを書く -->
   </div>
+
+  <footer>&copy; 2026 松川 雄紀</footer>
+  <!-- ↑ footer = ページの下部（フッター）。&copy; は「©」マークを表す -->
 </body>
 <!-- ↑ HTMLの終わり -->
 </html>
