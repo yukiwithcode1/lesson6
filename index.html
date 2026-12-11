@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<!-- ↑ 「これはHTMLファイルです」とブラウザに伝える宣言 -->
+
+<html lang="ja">
+<!-- ↑ HTMLの始まり。lang="ja" は日本語のページであることを示す -->
+
+<head>
+  <!-- head の中は「設定情報」。ブラウザには表示されない -->
+  <meta charset="UTF-8">
+  <!-- ↑ 文字コードの指定。日本語を正しく表示するために必要 -->
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- ↑ スマホでも正しい幅で表示するための設定 -->
+
+  <title>自己紹介</title>
+  <!-- ↑ ブラウザのタブに表示されるタイトル -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+  <!-- ↑ Google Fonts から「Noto Sans JP」を読み込む（400=普通, 700=太字, 900=極太） -->
+
+  <style>
+    /* CSSはここに書く。「どの要素を」「どう見せるか」を指定する */
+
+    body {
+      /* body = ページ全体に適用するスタイル */
+      margin: 0;                 /* ブラウザが最初からつける余白を消す */
+      min-height: 100vh;         /* 画面の高さいっぱいに広げる */
+      background: linear-gradient(135deg, #0b2a6f, #5fc8f0);
+      /* ↑ 背景をグラデーションに（左上の濃い青 → 右下の水色） */
+      font-family: "Noto Sans JP", sans-serif; /* フォントを Noto Sans JP に */
+
+      /* ↓ カードを画面の真ん中に置くための設定（Flexbox） */
+      display: flex;
+      justify-content: center;   /* 横方向の中央 */
+      align-items: center;       /* 縦方向の中央 */
+      padding: 24px;
+      box-sizing: border-box;    /* padding を含めて高さを計算する */
+    }
+
+    .card {
+      /* .card = class="card" をつけた要素（自己紹介カード）のスタイル */
+      background-color: #fff;    /* 白いカード */
+      border-radius: 20px;       /* 角を丸くする */
+      padding: 40px 48px;        /* カードの内側の余白 */
+      max-width: 420px;          /* 広がりすぎないように最大幅を決める */
+      width: 100%;
+      text-align: center;        /* 中身を中央揃え */
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      /* ↑ 影をつける（横0, 下に20px, ぼかし50px, 25%の黒）→ ふわっと浮いて見える */
+      animation: fadeInUp 0.8s ease-out both;
+      /* ↑ 下の @keyframes fadeInUp を0.8秒かけて1回再生する
+           ease-out = 最初は速く、最後はゆっくり止まる
+           both     = 再生前は「開始時」、再生後は「終了時」の見た目を保つ */
+    }
+
+    @keyframes fadeInUp {
+      /* @keyframes = アニメーションの「流れ」を定義する。fadeInUp はその名前 */
+      from {
+        /* 開始時：透明で、40px 下にずれている */
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        /* 終了時：不透明で、本来の位置にいる */
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .card img {
+      /* カードの中の写真 */
+      width: 120px;
+      height: 120px;
+      object-fit: cover;         /* 縦横比を保ったまま枠に収める */
+      border-radius: 50%;        /* 丸く切り抜く */
+      border: 4px solid #5fc8f0; /* 水色のフチ */
+    }
+
+    h1 {
+      /* h1 = 大見出し（名前）に適用するスタイル */
+      color: #0b2a6f;            /* 文字色（濃い青） */
+      font-size: 40px;           /* 文字サイズを大きく */
+      font-weight: 900;          /* 太字（極太） */
+      margin: 16px 0 8px;
+      letter-spacing: 0.08em;    /* 文字の間隔を少し広げる */
+    }
+
+    p {
+      /* p = 段落テキストに適用するスタイル */
+      color: #555;               /* 文字色（グレー） */
+      line-height: 1.8;          /* 行間（1.8倍に広げる） */
+    }
+
+    ul {
+      /* ul = 箇条書きリスト */
+      list-style: none;          /* 先頭の「・」を消す */
+      padding: 0;
+      margin: 24px 0;
+    }
+
+    li {
+      /* li = リストの各項目。ボタンのような見た目にする */
+      background-color: #eef7fd; /* 薄い水色の背景 */
+      color: #0b2a6f;            /* 文字色（濃い青） */
+      font-weight: 700;          /* 少し太字にしてボタンらしく */
+      border-radius: 12px;       /* 角を丸くする */
+      padding: 12px 16px;        /* 内側の余白（上下12px・左右16px） */
+      margin-bottom: 10px;       /* 項目どうしの間隔 */
+      cursor: pointer;           /* マウスを乗せると指のカーソルになる */
+      transition: background-color 0.3s, color 0.3s;
+      /* ↑ 背景色と文字色が変わるとき、0.3秒かけてなめらかに切り替える */
+    }
+
+    li:hover {
+      /* li:hover = マウスを乗せている間だけ当たるスタイル */
+      background-color: #5fc8f0; /* 背景を水色に */
+      color: #fff;               /* 文字を白に */
+    }
+
+    /* ===== スキルセクション ===== */
+
+    .skills {
+      /* スキルセクション全体 */
+      text-align: left;          /* カードは中央揃えだが、ここは左揃えにする */
+      margin: 32px 0;
+    }
+
+    .skills h2 {
+      /* 見出し「スキル」 */
+      color: #0b2a6f;
+      font-size: 24px;
+      font-weight: 700;
+      text-align: center;
+      margin: 0 0 16px;
+    }
+
+    .skill {
+      /* スキル1つ分（名前＋バー） */
+      margin-bottom: 16px;
+    }
+
+    .skill-label {
+      /* スキル名と％を左右の端に並べる */
+      display: flex;
+      justify-content: space-between;
+      color: #333;
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+
+    .bar {
+      /* バーの「土台」（グレーの部分）。100%の長さを表す */
+      background-color: #e6eef5;
+      border-radius: 999px;
+      height: 12px;
+      overflow: hidden;          /* 中のバーが角丸からはみ出さないようにする */
+    }
+
+    .bar-fill {
+      /* 伸びるバー本体 */
+      height: 100%;
+      width: var(--level);
+      /* ↑ HTML 側の style="--level: 40%" などの値をここで使う */
+      background: linear-gradient(90deg, #0b2a6f, #5fc8f0);
+      /* ↑ 左の濃い青 → 右の水色のグラデーション */
+      border-radius: 999px;
+      animation: growBar 1.2s ease-out 0.8s both;
+      /* ↑ 1.2秒かけて伸びる。0.8s = カードが現れ終わるまで待ってから開始 */
+    }
+
+    @keyframes growBar {
+      /* バーが 0% から伸びるアニメーション */
+      from {
+        width: 0;                /* 開始時：幅0（見えない） */
+      }
+      /* to を書かないと、終了時は .bar-fill の width（= --level の値）になる */
+    }
+
+    a {
+      /* a = リンク。ボタン風にする */
+      display: inline-block;
+      background: linear-gradient(135deg, #0b2a6f, #5fc8f0);
+      color: #fff;
+      text-decoration: none;     /* 下線を消す */
+      padding: 10px 24px;
+      border-radius: 999px;      /* 丸みの強いボタン */
+      font-weight: 700;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- body の中に「表示したい内容」を書く -->
+
+  <div class="card">
+    <!-- ↑ div = 中身をまとめる箱。class="card" で上の .card のスタイルが当たる -->
+
+    <img src="IMG_4957.jpeg" alt="自分の写真">
+    <!-- ↑ 自分の写真 -->
+
+    <h1>松川雄紀</h1>
+    <!-- ↑ 大見出し。ページで最も目立つタイトルに使う -->
+
+    <p>こんにちは！プログラミングを学習中です。</p>
+    <!-- ↑ 段落テキスト。普通の文章は p タグで囲む -->
+
+    <ul>
+      <!-- ul = 箇条書きリスト。li で各項目を囲む -->
+      <li>趣味: 筋トレ</li>
+      <li>趣味: ゲーム</li>
+      <li>趣味: Netflix</li>
+    </ul>
+
+    <section class="skills">
+      <!-- ↑ section = ひとまとまりの内容を囲むタグ -->
+      <h2>スキル</h2>
+      <!-- ↑ h2 = 中見出し。h1 の次に大きい見出し -->
+
+      <div class="skill">
+        <div class="skill-label"><span>HTML/CSS</span><span>40%</span></div>
+        <div class="bar"><div class="bar-fill" style="--level: 40%"></div></div>
+        <!-- ↑ --level の数字を変えるとバーの長さが変わる -->
+      </div>
+
+      <div class="skill">
+        <div class="skill-label"><span>JavaScript</span><span>20%</span></div>
+        <div class="bar"><div class="bar-fill" style="--level: 20%"></div></div>
+      </div>
+
+      <div class="skill">
+        <div class="skill-label"><span>AI活用</span><span>80%</span></div>
+        <div class="bar"><div class="bar-fill" style="--level: 80%"></div></div>
+      </div>
+    </section>
+
+    <a href="https://www.google.com">Googleを開く</a>
+    <!-- ↑ リンク。href に移動先のURLを書く -->
+  </div>
+</body>
+<!-- ↑ HTMLの終わり -->
+</html>
